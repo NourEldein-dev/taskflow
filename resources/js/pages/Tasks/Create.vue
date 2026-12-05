@@ -10,7 +10,9 @@ import TaskForm from '@/components/TaskForm.vue';
     <AppLayout>
         <div class="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
             <div>
-                <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
+                <h1
+                    class="text-2xl font-semibold text-gray-900 dark:text-white"
+                >
                     Create Task
                 </h1>
 
@@ -19,7 +21,9 @@ import TaskForm from '@/components/TaskForm.vue';
                 </p>
             </div>
 
-            <div class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+            <div
+                class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900"
+            >
                 <TaskForm />
             </div>
         </div>

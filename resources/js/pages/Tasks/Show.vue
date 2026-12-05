@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -41,7 +40,9 @@ function formatDate(date: string): string {
         <div class="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
+                    <h1
+                        class="text-2xl font-semibold text-gray-900 dark:text-white"
+                    >
                         Task Details
                     </h1>
 
@@ -68,13 +69,17 @@ function formatDate(date: string): string {
                 </div>
             </div>
 
-            <div class="space-y-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+            <div
+                class="space-y-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900"
+            >
                 <div>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
                         Title
                     </p>
 
-                    <h2 class="mt-1 text-xl font-semibold text-gray-900 dark:text-white">
+                    <h2
+                        class="mt-1 text-xl font-semibold text-gray-900 dark:text-white"
+                    >
                         {{ task.title }}
                     </h2>
                 </div>
@@ -84,7 +89,9 @@ function formatDate(date: string): string {
                         Description
                     </p>
 
-                    <p class="mt-1 whitespace-pre-wrap text-gray-800 dark:text-gray-200">
+                    <p
+                        class="mt-1 whitespace-pre-wrap text-gray-800 dark:text-gray-200"
+                    >
                         {{ task.description || 'No description provided.' }}
                     </p>
                 </div>
@@ -95,7 +102,9 @@ function formatDate(date: string): string {
                             Status
                         </p>
 
-                        <p class="mt-1 font-medium capitalize text-gray-900 dark:text-white">
+                        <p
+                            class="mt-1 font-medium text-gray-900 capitalize dark:text-white"
+                        >
                             {{ task.status.replace('_', ' ') }}
                         </p>
                     </div>
@@ -105,7 +114,9 @@ function formatDate(date: string): string {
                             Priority
                         </p>
 
-                        <p class="mt-1 font-medium capitalize text-gray-900 dark:text-white">
+                        <p
+                            class="mt-1 font-medium text-gray-900 capitalize dark:text-white"
+                        >
                             {{ task.priority }}
                         </p>
                     </div>
@@ -115,7 +126,9 @@ function formatDate(date: string): string {
                             Due Date
                         </p>
 
-                        <p class="mt-1 font-medium text-gray-900 dark:text-white">
+                        <p
+                            class="mt-1 font-medium text-gray-900 dark:text-white"
+                        >
                             {{ task.due_date ?? 'No due date' }}
                         </p>
                     </div>
@@ -125,7 +138,9 @@ function formatDate(date: string): string {
                             Created At
                         </p>
 
-                        <p class="mt-1 font-medium text-gray-900 dark:text-white">
+                        <p
+                            class="mt-1 font-medium text-gray-900 dark:text-white"
+                        >
                             {{ formatDate(task.created_at) }}
                         </p>
                     </div>

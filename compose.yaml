@@ -1,102 +1,100 @@
-
 services:
-  app:
-    build:
-      context: .
-      target: app
-    environment:
-      APP_ENV: production
-      APP_DEBUG: "false"
-      LOG_CHANNEL: stderr
-      APP_URL: http://localhost:8000
+    app:
+        build:
+            context: .
+            target: app
+        environment:
+            APP_ENV: production
+            APP_DEBUG: 'false'
+            LOG_CHANNEL: stderr
+            APP_URL: http://localhost:8000
 
-      DB_CONNECTION: mysql
-      DB_HOST: db
-      DB_PORT: 3306
-      DB_DATABASE: taskflow
-      DB_USERNAME: taskflow
+            DB_CONNECTION: mysql
+            DB_HOST: db
+            DB_PORT: 3306
+            DB_DATABASE: taskflow
+            DB_USERNAME: taskflow
 
-    security_opt:
-      - no-new-privileges:true
+        security_opt:
+            - no-new-privileges:true
 
-    restart: unless-stopped
+        restart: unless-stopped
 
-    cpus: 1.5
-    mem_limit: 1g
-    pids_limit: 200
+        cpus: 1.5
+        mem_limit: 1g
+        pids_limit: 200
 
-    secrets:
-      - app_key
-      - db_password
+        secrets:
+            - app_key
+            - db_password
 
-    depends_on:
-      db:
-        condition: service_healthy
+        depends_on:
+            db:
+                condition: service_healthy
 
-  nginx:
-    build:
-      context: .
-      target: web
-    ports:
-      - "8000:80"
-    depends_on:
-      - app
-    security_opt:
-      - no-new-privileges:true
+    nginx:
+        build:
+            context: .
+            target: web
+        ports:
+            - '8000:80'
+        depends_on:
+            - app
+        security_opt:
+            - no-new-privileges:true
 
-    restart: unless-stopped
+        restart: unless-stopped
 
-    cpus: 0.5
-    mem_limit: 256m
-    pids_limit: 100
+        cpus: 0.5
+        mem_limit: 256m
+        pids_limit: 100
 
-    read_only: true
+        read_only: true
 
-    tmpfs:
-      - /var/cache/nginx
-      - /var/run
-      - /tmp
+        tmpfs:
+            - /var/cache/nginx
+            - /var/run
+            - /tmp
 
-  db:
-    image: mysql:8.4
-    environment:
-      MYSQL_DATABASE: taskflow
-      MYSQL_USER: taskflow
-      MYSQL_PASSWORD_FILE: /run/secrets/db_password
-      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
-    security_opt:
-      - no-new-privileges:true
+    db:
+        image: mysql:8.4
+        environment:
+            MYSQL_DATABASE: taskflow
+            MYSQL_USER: taskflow
+            MYSQL_PASSWORD_FILE: /run/secrets/db_password
+            MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+        security_opt:
+            - no-new-privileges:true
 
-    restart: unless-stopped
+        restart: unless-stopped
 
-    secrets:
-      - db_password
-      - mysql_root_password
+        secrets:
+            - db_password
+            - mysql_root_password
 
-    cpus: 2.0
-    mem_limit: 2g
-    pids_limit: 300
+        cpus: 2.0
+        mem_limit: 2g
+        pids_limit: 300
 
-    volumes:
-      - mysql_data:/var/lib/mysql
+        volumes:
+            - mysql_data:/var/lib/mysql
 
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - mysqladmin ping -h 127.0.0.1 -uroot --silent
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 20s
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - mysqladmin ping -h 127.0.0.1 -uroot --silent
+            interval: 5s
+            timeout: 5s
+            retries: 10
+            start_period: 20s
 
 volumes:
-  mysql_data:
+    mysql_data:
 
 secrets:
-  app_key:
-    file: ./secrets/app_key
-  db_password:
-    file: ./secrets/db_password
-  mysql_root_password:
-    file: ./secrets/mysql_root_password
-
+    app_key:
+        file: ./secrets/app_key
+    db_password:
+        file: ./secrets/db_password
+    mysql_root_password:
+        file: ./secrets/mysql_root_password

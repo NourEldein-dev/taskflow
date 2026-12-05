@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Link, useForm } from '@inertiajs/vue3';
 
@@ -36,7 +35,10 @@ function submit() {
 <template>
     <form @submit.prevent="submit" class="space-y-6">
         <div>
-            <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label
+                for="title"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
                 Title
             </label>
 
@@ -55,7 +57,10 @@ function submit() {
         </div>
 
         <div>
-            <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label
+                for="description"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
                 Description
             </label>
 
@@ -73,7 +78,10 @@ function submit() {
 
         <div class="grid gap-6 sm:grid-cols-2">
             <div>
-                <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                <label
+                    for="status"
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                >
                     Status
                 </label>
 
@@ -93,7 +101,10 @@ function submit() {
             </div>
 
             <div>
-                <label for="priority" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                <label
+                    for="priority"
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                >
                     Priority
                 </label>
 
@@ -107,14 +118,20 @@ function submit() {
                     <option value="high">High</option>
                 </select>
 
-                <p v-if="form.errors.priority" class="mt-1 text-sm text-red-600">
+                <p
+                    v-if="form.errors.priority"
+                    class="mt-1 text-sm text-red-600"
+                >
                     {{ form.errors.priority }}
                 </p>
             </div>
         </div>
 
         <div>
-            <label for="due_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            <label
+                for="due_date"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
                 Due Date
             </label>
 
@@ -136,7 +153,13 @@ function submit() {
                 :disabled="form.processing"
                 class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-                {{ form.processing ? 'Saving...' : (props.task ? 'Update Task' : 'Create Task') }}
+                {{
+                    form.processing
+                        ? 'Saving...'
+                        : props.task
+                          ? 'Update Task'
+                          : 'Create Task'
+                }}
             </button>
 
             <Link

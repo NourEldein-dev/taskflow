@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -40,9 +39,12 @@ const statusLabels: Record<Status, string> = {
 };
 
 const statusClasses: Record<Status, string> = {
-    pending: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300',
-    in_progress: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-    completed: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
+    pending:
+        'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300',
+    in_progress:
+        'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
+    completed:
+        'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
 };
 
 const priorityClasses: Record<Priority, string> = {
@@ -62,9 +64,7 @@ function deleteTask(id: number) {
 }
 
 function paginationLabel(label: string): string {
-    return label
-        .replace('&laquo;', '«')
-        .replace('&raquo;', '»');
+    return label.replace('&laquo;', '«').replace('&raquo;', '»');
 }
 </script>
 
@@ -75,7 +75,9 @@ function paginationLabel(label: string): string {
         <div class="space-y-6 p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
+                    <h1
+                        class="text-2xl font-semibold text-gray-900 dark:text-white"
+                    >
                         Tasks
                     </h1>
 
@@ -92,12 +94,13 @@ function paginationLabel(label: string): string {
                 </Link>
             </div>
 
-            <div class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div
-                    v-if="tasks.data.length === 0"
-                    class="p-10 text-center"
-                >
-                    <h2 class="text-lg font-medium text-gray-900 dark:text-white">
+            <div
+                class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900"
+            >
+                <div v-if="tasks.data.length === 0" class="p-10 text-center">
+                    <h2
+                        class="text-lg font-medium text-gray-900 dark:text-white"
+                    >
                         No tasks yet
                     </h2>
 
@@ -115,7 +118,9 @@ function paginationLabel(label: string): string {
 
                 <div v-else class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-gray-50 text-xs uppercase text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+                        <thead
+                            class="bg-gray-50 text-xs text-gray-500 uppercase dark:bg-gray-800 dark:text-gray-400"
+                        >
                             <tr>
                                 <th class="px-5 py-4">Title</th>
                                 <th class="px-5 py-4">Status</th>
@@ -125,14 +130,18 @@ function paginationLabel(label: string): string {
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                        <tbody
+                            class="divide-y divide-gray-200 dark:divide-gray-800"
+                        >
                             <tr
                                 v-for="task in tasks.data"
                                 :key="task.id"
                                 class="hover:bg-gray-50 dark:hover:bg-gray-800/50"
                             >
                                 <td class="px-5 py-4">
-                                    <p class="font-medium text-gray-900 dark:text-white">
+                                    <p
+                                        class="font-medium text-gray-900 dark:text-white"
+                                    >
                                         {{ task.title }}
                                     </p>
 
@@ -162,7 +171,9 @@ function paginationLabel(label: string): string {
                                     </span>
                                 </td>
 
-                                <td class="px-5 py-4 text-gray-600 dark:text-gray-300">
+                                <td
+                                    class="px-5 py-4 text-gray-600 dark:text-gray-300"
+                                >
                                     {{ task.due_date ?? '—' }}
                                 </td>
 
@@ -213,9 +224,11 @@ function paginationLabel(label: string): string {
                                 v-if="link.url"
                                 :href="link.url"
                                 class="rounded-md border px-3 py-1.5 text-sm"
-                                :class="link.active
-                                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                                    : 'border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800'"
+                                :class="
+                                    link.active
+                                        ? 'border-indigo-600 bg-indigo-600 text-white'
+                                        : 'border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800'
+                                "
                             >
                                 {{ paginationLabel(link.label) }}
                             </Link>
