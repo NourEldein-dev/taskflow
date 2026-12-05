@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class TaskTest extends TestCase
@@ -111,7 +110,6 @@ class TaskTest extends TestCase
         $this->assertDatabaseCount('tasks', 0);
     }
 
-
     public function test_user_cannot_access_another_users_task(): void
     {
         $owner = User::factory()->create();
@@ -129,7 +127,6 @@ class TaskTest extends TestCase
 
         $response->assertNotFound();
     }
-
 
     public function test_user_cannot_update_another_users_task(): void
     {

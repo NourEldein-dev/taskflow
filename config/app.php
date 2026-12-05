@@ -98,7 +98,7 @@ return [
     'cipher' => 'AES-256-CBC',
 
     'key' => file_exists('/run/secrets/app_key')
-    ? trim(file_get_contents('/run/secrets/app_key'))
+    ? trim(file_get_contents('/run/secrets/app_key') ?: '')
     : env('APP_KEY'),
 
     'previous_keys' => [
