@@ -1,0 +1,23 @@
+
+name: CD - Deployment Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-test:
+    name: Test VPS Connection
+    runs-on: [self-hosted, linux, x64, taskflow-vps]
+
+    steps:
+      - name: Verify Server
+        run: |
+          echo "Connected to Taskflow VPS"
+          hostname
+          whoami
+          docker --version
+          docker compose version
+          docker ps
