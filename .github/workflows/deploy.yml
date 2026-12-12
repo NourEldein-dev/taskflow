@@ -27,7 +27,7 @@ jobs:
         env:
           IMAGE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          IMAGE_TAG="${IMAGE_SHA:0:7}"
+          IMAGE_TAG="sha-${IMAGE_SHA:0:7}"
           echo "IMAGE_TAG=$IMAGE_TAG" >> "$GITHUB_ENV"
           echo "Deploying commit: $IMAGE_TAG"
 
