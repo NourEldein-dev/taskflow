@@ -6,7 +6,6 @@ import TaskForm from '@/components/TaskForm.vue';
 
 <template>
     <Head title="Create Task" />
-
     <AppLayout>
         <div class="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
             <div>
